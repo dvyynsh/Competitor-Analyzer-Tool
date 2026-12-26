@@ -15,6 +15,11 @@ class Settings:
     API_PREFIX: str = os.getenv("API_PREFIX", "/api")
     HOST: str = os.getenv("HOST", "127.0.0.1")
     PORT: int = int(os.getenv("PORT", "8000"))
+    REQUEST_TIMEOUT: int = int(os.getenv("REQUEST_TIMEOUT", "10"))
+    USER_AGENT: str = os.getenv(
+        "USER_AGENT",
+        "Mozilla/5.0 (compatible; CompetitorAnalyzerBot/1.0)",
+    )
     CORS_ORIGINS: list[str] = [
         origin.strip()
         for origin in os.getenv("CORS_ORIGINS", "*").split(",")
