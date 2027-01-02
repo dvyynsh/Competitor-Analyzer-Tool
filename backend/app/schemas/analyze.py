@@ -25,3 +25,9 @@ class AnalyzeResponse(BaseModel):
     title: str | None = None
     description: str | None = None
     headings: list[str] = Field(default_factory=list)
+
+
+class PageInfoResponse(BaseModel):
+    title: str | None = None
+    meta_description: str | None = None
+    headings: list[str] = Field(default_factory=list)

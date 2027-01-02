@@ -91,6 +91,54 @@ def fetch_webpage(url: str) -> str:
     return response.text
 
 
+def extract_page_info(html: str) -> dict[str, str | list[str] | None]:
+    """Parse raw HTML and extract title, meta description, and H1 headings."""
+    if not isinstance(html, str) or not html.strip():
+        return {
+            "title": None,
+            "meta_description": None,
+            "headings": [],
+        }
+
+    soup = BeautifulSoup(html, "html.parser")
+
+    # 1. Page title
+    title: str | None = None
+    if soup.title:
+        cleaned_title = " ".join(soup.title.get_text(" ", strip=True).split())
+        if cleaned_title:
+            title = cleaned_title
+
+    # 2. Meta description (<meta name="description" content="...">)
+    meta_description: str | None = None
+    meta_tag = soup.find(
+        "meta",
+        attrs={
+            "name": lambda val: isinstance(val, str)
+            and val.strip().lower() == "description"
+        },
+    )
+    if meta_tag is not None:
+        raw_content = meta_tag.get("content")
+        if isinstance(raw_content, str):
+            cleaned_description = " ".join(raw_content.split())
+            if cleaned_description:
+                meta_description = cleaned_description
+
+    # 3. All H1 headings
+    headings: list[str] = []
+    for h1_tag in soup.find_all("h1"):
+        cleaned_heading = " ".join(h1_tag.get_text(" ", strip=True).split())
+        if cleaned_heading:
+            headings.append(cleaned_heading)
+
+    return {
+        "title": title,
+        "meta_description": meta_description,
+        "headings": headings,
+    }
+
+
 def scrape_webpage(
     url: str,
     timeout: int | None = None,
@@ -135,3 +183,11 @@ def scrape_webpage(
         ) from exc
 
     return extract_page_data(html)
+
+
+if __name__ == "__main__":
+    # Local test for fetch_webpage() and extract_page_info()
+    sample_url = "https://practicepaper.in/"
+    raw_html = fetch_webpage(sample_url)
+    page_info = extract_page_info(raw_html)
+    print(page_info)

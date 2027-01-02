@@ -1,3 +1,3 @@
-from app.schemas.analyze import AnalyzeRequest, AnalyzeResponse
+from app.schemas.analyze import AnalyzeRequest, AnalyzeResponse, PageInfoResponse
 
-__all__ = ["AnalyzeRequest", "AnalyzeResponse"]
+__all__ = ["AnalyzeRequest", "AnalyzeResponse", "PageInfoResponse"]

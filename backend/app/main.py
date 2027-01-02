@@ -1,9 +1,8 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import router as api_router
+from app.api import analyze_router, router as api_router
 from app.config import settings
-from app.services.scraper import fetch_webpage
 
 def create_app() -> FastAPI:
     application = FastAPI(
@@ -21,17 +20,11 @@ def create_app() -> FastAPI:
     )
 
     application.include_router(api_router)
+    application.include_router(analyze_router)
 
     @application.get("/", tags=["Root"])
     def home() -> dict[str, str]:
         return {"message": "Competitor Analyzer API is running!"}
-
-    # ===== Temporary Test =====
-    html = fetch_webpage("https://practicepaper.in/")
-    print("\n===== FIRST 500 CHARACTERS OF HTML =====\n")
-    print(html[:500])
-    print("\n========================================\n")
-    # ==========================
 
     return application
 
