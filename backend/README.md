@@ -18,7 +18,7 @@ Objective - Set up the backend project and make the FastAPI server run successfu
 
 Open Terminal - `cd backend`
 
-Create Virtual Environment - `python -m venv venv`
+Create Virtual Environment - `python -m venv venv`    # then 'venv' folder is Created here! story begins
 
 Activate Virtual Environment - `.\venv\Scripts\Activate`
 
@@ -116,7 +116,7 @@ Register Router - Exported `analyze_router` from app/api/__init__.py
 
 Run Server - `uvicorn app.main:app --reload`
 
-Test in Swagger UI - Open `http://127.0.0.1:8000/docs` and test `POST /analyze`
+Test in Swagger UI (coolest feture of fast api) ( kindof inbuild feature similar to postman) - Open `http://127.0.0.1:8000/docs` and test `POST /analyze`
 
 ```
 
